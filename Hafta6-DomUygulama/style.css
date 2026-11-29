@@ -8,9 +8,18 @@
 body {
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 
+}
+
+h1 {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin-top: 50px;
+    user-select: none;
+    pointer-events: none;
+    font-size: 22px;
 }
 
 main {
@@ -34,22 +43,46 @@ main {
     scale: 110%;
     transition: .2s ease;
 }
+.card:hover .cardImage{
+    scale: 105%;
+    transition: .3s ease;
+
+}
 
 .cardImage {
+    transition: .3s ease;
     aspect-ratio: 1/1;
     width: 100%;
     height: auto;
     object-fit: cover;
     border-radius: 10px;
+    user-select: none;
+    pointer-events: none;
 }
 
+.cardButton {
+    width: 100%;
+    cursor: pointer;
+    padding: 10px;
+    background-color: darkred;
+    border: 0;
+    color: white;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-transform: capitalize;
+    border-radius: 10px;
+}
+.hiddenCard {
+    opacity: 0.1;
+}
 p {
     text-transform: capitalize;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    margin: 5px;
+    margin: 10px 0;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 1;
     line-clamp: 1;
     overflow: hidden;
+    user-select: none;
+    pointer-events: none;
 }
