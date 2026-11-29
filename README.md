@@ -19,3 +19,32 @@
 
 - Objects
 - Arrays
+
+### Hafta 4 
+
+- Uygulama Örneği (fonksiyonlar, döngüler, koşullar, diziler ve objeler)
+
+### Hafta 5 
+- DOM Nedir?
+- Javascript ile HTML Elementlerine Ulaşma
+  - getElementById()
+  - getElementsByClassName()
+  - getElementsByTagName()
+  - querySelector()
+  - querySelectorAll()
+- HTML İçeriğini Değiştirme
+  - innerText
+  - textContent
+  - innerHTML
+- HTML Attribute Değerlerini Değiştirme
+  - getAttribute()
+  - setAttribute()
+  - removeAttribute()
+- CSS Özelliklerini Javascript ile Değiştirme
+- DOM ile Yeni HTML Elementi Oluşturma
+- HTML Elementlerini Silme ve Yerini Değiştirme
+- DOM Events (Olaylar)
+
+### Hafta 6
+- Vize tekrarı
+- DOM Uygulama

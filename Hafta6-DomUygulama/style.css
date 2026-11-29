@@ -1,0 +1,55 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(3, 400px);
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+    margin-top: 50px;
+}
+
+.card {
+    border: 1px solid gainsboro;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(47, 47, 47, 0.6);
+    padding: 10px;
+    transition: .2s ease;
+}
+
+.card:hover {
+    scale: 110%;
+    transition: .2s ease;
+}
+
+.cardImage {
+    aspect-ratio: 1/1;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+p {
+    text-transform: capitalize;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin: 5px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    overflow: hidden;
+}
