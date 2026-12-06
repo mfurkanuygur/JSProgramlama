@@ -393,3 +393,85 @@ JSON (JavaScript Object Notation), verilerin sistemler arasında aktarılması i
 #### HTTP Durum Kodlarını Kontrol Etme
 - fetch() sunucudan 404 veya 500 gibi HTTP cevapları aldığında otomatik olarak catch() çalıştırmaz.
 - Bu nedenle response.ok kontrol edilmelidir.
+
+        fetch("https://jsonplaceholder.typicode.com/users")
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error("Sunucu hatası: " + response.status);
+                }
+
+                return response.json();
+
+            })
+            .then(data => {
+                console.log(data);
+            })
+            .catch(error => {
+                console.log(error.message);
+            });
+
+--- 
+## Async / Await
+
+- Async/Await, Promise tabanlı asenkron işlemleri daha kolay okunabilir bir sözdizimiyle yazmamızı sağlar.
+        
+    - Fetch ile
+
+            fetch("https://jsonplaceholder.typicode.com/users")
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                })
+                .catch(error => {
+                    console.log(error);
+                });
+
+    - async/await ile
+        
+            async function kullanicilariGetir() {
+
+                try {
+                    const response = await fetch(
+                        "https://jsonplaceholder.typicode.com/users"
+                    );
+
+                    if (!response.ok) {
+                        throw new Error("Sunucu hatası!");
+                    }
+
+                    const data = await response.json();
+
+                    console.log(data);
+
+                } catch (error) {
+
+                    console.log("Hata:", error.message);
+
+                }
+
+            }
+
+            kullanicilariGetir();
+
+### async Nedir?
+- Bir fonksiyonun asenkron olarak tanımlanmasını sağlar
+
+        async function veriGetir() {
+
+            return "Merhaba";
+
+        }
+
+### await Nedir?
+- await, bir Promise'in sonucunu bekler ve sonucu elde ettikten sonra fonksiyonun devam etmesini sağlar.
+
+        async function hesapla() {
+
+            const sonuc = await Promise.resolve(100);
+
+            console.log(sonuc);
+
+        }
+
+        hesapla();
