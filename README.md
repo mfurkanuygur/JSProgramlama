@@ -47,4 +47,7 @@
 
 ### Hafta 6
 - Vize tekrarı
-- DOM Uygulama
+- DOM Uygula
+
+### Hafta 7 
+- Asynchronous JavaScript
