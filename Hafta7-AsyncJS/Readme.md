@@ -475,3 +475,31 @@ JSON (JavaScript Object Notation), verilerin sistemler arasında aktarılması i
         }
 
         hesapla();
+
+### try / catch Kullanımı
+- Async/Await ile hata kontrolü yapmak için genellikle try/catch kullanılır.
+
+        async function veriGetir() {
+
+            try {
+
+                const response = await fetch("https://jsonplaceholder.typicode.com/users");
+
+                if (!response.ok) {
+                    throw new Error("İstek başarısız!");
+                }
+
+                const data = await response.json();
+
+                console.log(data);
+
+            } catch (error) {
+
+                console.log(error.message);
+
+            }
+
+        }
+
+- try: Hata oluşabilecek kodlar.
+- catch: Hata oluştuğunda çalışacak kodlar.
