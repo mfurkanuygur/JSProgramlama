@@ -51,3 +51,7 @@
 
 ### Hafta 7 
 - Asynchronous JavaScript
+
+### Hafta 8
+- HTTP ve metodları, REST API, CRUD işlemleri, HTTP durum kodları  
+# https://jsonplaceholder.typicode.com/photos
