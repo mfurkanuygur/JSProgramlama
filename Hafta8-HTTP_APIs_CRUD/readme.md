@@ -25,7 +25,8 @@ Bir web uygulamasında **tarayıcı** genellikle istemci görevini üstlenir.
   - Sipariş bilgilerini kaydeder.
   - Veritabanından veri okur.
   
-## Client-Server çalışma mantığı
+## Client-Server çalışma mantığı 
+![client-server yapısı](client_server.jpg)
 - **CLIENT (Tarayıcı):** Kullanıcı ürünleri görmek ister.
 - **HTTP Request**: Ürünleri getir isteği
 - **SERVER (Sunucu)**: İsteği karşılar ve gerekli işlemi yapar.
@@ -118,7 +119,7 @@ Client ve Server arasındaki iletişimin nasıl gerçekleştiğini belirleyen pr
     - **Sözleşme (Contract):** Hangi adrese (endpoint), hangi metotla (GET, POST vb.) ve hangi veri formatında istek atılacağı bellidir.
     - **Soyutlama:** İstemci yalnızca isteği gönderir ve yanıtı alır; sunucunun arka planda hangi dili kullandığını veya veritabanını nasıl sorguladığını bilmesine gerek yoktur.
     - **Güvenlik ve Sınırlandırma:** Yetkisiz erişimi önlemek için çoğu zaman API anahtarı (API key), kimlik doğrulama belirteci ve şifreleme kullanılır.
-
+![api türleri](API_türleri.png)
 ### REST API
 - REST API (Representational State Transfer API), 
 - İstemci-sunucu mimarisinde kaynakların (resources — örneğin ürünler, kullanıcılar, siparişler) URL'ler üzerinden tanımlanıp HTTP protokolü kurallarıyla yönetildiği yaygın bir web servis yaklaşımıdır.
@@ -156,7 +157,7 @@ Client ve Server arasındaki iletişimin nasıl gerçekleştiğini belirleyen pr
 ### DELETE: 
 - Bir veriyi silmek
 --- 
-
+![http metotları](HTTP%20metotları.png)
 ### Request - Response Yapısı
 
 📤 Request:
