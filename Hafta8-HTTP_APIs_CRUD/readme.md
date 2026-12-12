@@ -69,7 +69,7 @@ Client ve Server arasındaki iletişimin nasıl gerçekleştiğini belirleyen pr
 - **500 Internal Server Error**: Sunucuda beklenmeyen bir hata oluştu.
 - **503 Service Unavailable**: Sunucu geçici olarak hizmet veremiyor.
 
-
+---
 - **response.status** sunucudan dönen HTTP durum kodunu verir.
 - **response.ok**, durum kodu 200–299 aralığındaysa true döndürür.
 
