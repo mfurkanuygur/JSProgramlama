@@ -26,7 +26,7 @@ Bir web uygulamasında **tarayıcı** genellikle istemci görevini üstlenir.
   - Veritabanından veri okur.
   
 ## Client-Server çalışma mantığı 
-![client-server yapısı](client_server.jpg)
+![client-server yapısı](images/client_server.jpg)
 - **CLIENT (Tarayıcı):** Kullanıcı ürünleri görmek ister.
 - **HTTP Request**: Ürünleri getir isteği
 - **SERVER (Sunucu)**: İsteği karşılar ve gerekli işlemi yapar.
@@ -119,7 +119,7 @@ Client ve Server arasındaki iletişimin nasıl gerçekleştiğini belirleyen pr
     - **Sözleşme (Contract):** Hangi adrese (endpoint), hangi metotla (GET, POST vb.) ve hangi veri formatında istek atılacağı bellidir.
     - **Soyutlama:** İstemci yalnızca isteği gönderir ve yanıtı alır; sunucunun arka planda hangi dili kullandığını veya veritabanını nasıl sorguladığını bilmesine gerek yoktur.
     - **Güvenlik ve Sınırlandırma:** Yetkisiz erişimi önlemek için çoğu zaman API anahtarı (API key), kimlik doğrulama belirteci ve şifreleme kullanılır.
-![api türleri](API_türleri.png)
+![api türleri](images/API_türleri.png)
 ### REST API
 - REST API (Representational State Transfer API), 
 - İstemci-sunucu mimarisinde kaynakların (resources — örneğin ürünler, kullanıcılar, siparişler) URL'ler üzerinden tanımlanıp HTTP protokolü kurallarıyla yönetildiği yaygın bir web servis yaklaşımıdır.
@@ -147,17 +147,106 @@ Client ve Server arasındaki iletişimin nasıl gerçekleştiğini belirleyen pr
   - Veriyi silmek istiyorsak **DELETE** kullanırız.
 ### GET: 
 - Sunucudan veri almak/okumak için kullanılır.
+        
+        async function getUsers() {
+            const response = await fetch("https://jsonplaceholder.typicode.com/users");
+            const data = await response.json();
+            console.log(data);
+        }
 ### POST:
 - Sunucuya yeni veri göndermek/yeni kaynak oluşturmak için kullanılır. 
+
+        async function createUser() {
+            const response = await fetch("https://jsonplaceholder.typicode.com/users", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(
+                    {
+                        name: "Ahmet",
+                        email: "ahmet@example.com"
+                    }
+                  )
+            });
+
+            const data = await response.json();
+            console.log(data);
+        }
   
 ### PUT ve PATCH 
 - **PUT**: Mevcut kaynağın **tamamını** güncellemek
 - **PATCH**: Mevcut kaynağın **belirli kısımlarını** güncellemek
+- <u>PUT ile güncellemede eksik alan varsa silinmiş sayılır.</u>
+- <u>Güncellenecek verinin kaynağını belirtmek zorundasınız.</u>
+- **PUT Örneği**
   
+        async function updateUser() {
+            const response = await fetch("https://jsonplaceholder.typicode.com/users/1", {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(
+                    {
+                        name: "Mehmet",
+                        email: "mehmet@example.com"
+                    }
+                )
+            });
+
+            const data = await response.json();
+            console.log(data);
+        }
+- PATCH örneği
+- 
+            async function patchUser() {
+                const response = await fetch("https://jsonplaceholder.typicode.com/users/1", {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(
+                        {
+                            email: "yeniemail@example.com"
+                        }
+                    )
+                });
+
+                const data = await response.json();
+                console.log(data);
+            }
 ### DELETE: 
-- Bir veriyi silmek
+- Bir veriyi silmek için kullanılır.
+- <u>Silinecek verinin kaynağını belirtmek zorundasınız.</u>
+
+              async function deleteUser() {
+                  const response = await fetch("https://jsonplaceholder.typicode.com/users/1", {
+                      method: "DELETE"
+                  });
+
+                  console.log("Silme işlemi tamamlandı");
+              }
+
+### Idempotent Kavramı
+- Idempotent, bir işlemin veya fonksiyonun aynı girdilerle bir kez veya üst üste defalarca çalıştırılması durumunda bile sistemde aynı sonucu üretmesi ve ekstra bir yan etki yaratmaması özelliğidir.
+- Aynı istek kaç kez yapılırsa yapılsın sonuç değişmiyorsa:
+      
+    * ✔ GET
+    * ✔ PUT
+    * ✔ DELETE
+    * ❌ POST
+### Non-Idempotent Kavramı
+- Birden fazla kez çalıştırıldığında sunucuda farklı etkiler (yeni kayıtlar) yaratan metotlardır.
+    - POST.
+### Safe Metot
+- HTTP standartlarına göre bir metodun Safe olması, o metodun sunucudaki veriyi değiştirmemesi, silmemesi veya güncellememesi anlamına gelir. Yani bu metotlar sadece veri okuma (salt okunur) amaçlıdır.
+    - ✔ GET
+
+**NOT**: "Safe" metot aynı zamanda "Idempotent"tır, ancak her "Idempotent" metot "Safe" değildir. 
+
 --- 
-![http metotları](HTTP%20metotları.png)
+![http metotları](images/HTTP_metotları.png)
 ### Request - Response Yapısı
 
 📤 Request:
