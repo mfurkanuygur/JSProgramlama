@@ -55,3 +55,7 @@
 ### Hafta 8
 - HTTP ve metodları, REST API, CRUD işlemleri, HTTP durum kodları  
 # https://jsonplaceholder.typicode.com/photos
+
+### Hafta 9
+- JavaScript Modülleri (import/export) ve Dosya Yapısı
+- OOP (Object Oriented Programming)
