@@ -1,0 +1,155 @@
+body {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    height: 100vh;
+    font-family: "Audiowide", sans-serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url("https://github.com/mfurkanuygur/BlockPickBlog-Turkcell-Frontend-Bootcamp-Midterm-Homework3/blob/main/Midterm3/img/gow.jpg?raw=true");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(3px);
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    font-weight: 400;
+    font-style: normal;
+    padding: 8px 0;
+    background-color: rgba(30, 30, 30, 0.927);
+    user-select: none;
+    color: whitesmoke;
+    box-shadow: 0 6px 10px 1px rgb(255, 255, 255);
+}
+
+nav span {
+    color: red;
+}
+
+section article {
+    margin: 100px auto;
+    display: flex;
+    flex-direction: column;
+    width: 25%;
+    justify-content: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+article {
+    background-color: #ffffff47;
+    box-shadow: 0 6px 10px 1px rgb(255, 255, 255);
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+article input {
+    padding: 10px;
+    margin: 10px;
+    outline: none;
+    border-radius: 10px;
+    border: 3px solid transparent;
+}
+
+input:focus {
+    border-color: red;
+    border: 3px solid red;
+}
+
+article button {
+    padding: 10px;
+    background-color: red;
+    border: none;
+    border-radius: 10px;
+    transition: .3s ease;
+    cursor: pointer;
+}
+
+article button:hover {
+    background-color: #fff;
+}
+
+#gamesList {
+    margin: 50px 0;
+    display: grid;
+    grid-template-columns: repeat(4, 250px);
+    gap: 60px;
+    width: 100%;
+    justify-content: center;
+}
+
+.gameCard {
+    border: 1px solid whitesmoke;
+    border-radius: 14px;
+    background-color: #fff;
+    box-shadow: 0 6px 10px 1px rgb(255, 255, 255);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 10px;
+}
+
+.gameCard button {
+    width: 100%;
+    padding: 10px;
+    background-color: red;
+    border-radius: 10px;
+    border: 3px solid red;
+    transition: .3s ease;
+    cursor: pointer;
+}
+.gameCard button:hover{
+    background-color: white;
+    
+}
+.gamePicture {
+    width: 100%;
+    aspect-ratio: 3/4;
+    border-radius: 14px;
+}
+
+.gameName {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 10px;
+}
+
+.group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gameProducer {
+    font-size: 12px;
+    margin: 5px 10px;
+    font-weight: 400;
+}
+
+.gameCategory {
+    font-size: 9px;
+    margin: 0px 10px;
+
+}
