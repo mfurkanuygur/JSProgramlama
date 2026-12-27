@@ -70,9 +70,9 @@
 --- 
 ### Import nedir?
 - import, başka bir JavaScript dosyasından dışarı aktarılmış olan değişken, fonksiyon veya sınıfları mevcut dosyamızda kullanmamızı sağlar.
-- JavaScript'te iki temel export yöntemi vardır:
-  1. Named Export
-  2. Default Export
+- JavaScript'te iki temel import yöntemi vardır:
+  1. Named Import
+  2. Default Import
     --- 
     ### Named Import
     - Named Export ile dışarı aktarılan yapıları içeri aktarmak için kullanılır.

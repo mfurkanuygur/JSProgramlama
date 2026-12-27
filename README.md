@@ -58,4 +58,6 @@
 
 ### Hafta 9
 - JavaScript Modülleri (import/export) ve Dosya Yapısı
-- OOP (Object Oriented Programming)
+
+### Hafta 10
+- OOP (Object Oriented Programming) ve Prototype 
